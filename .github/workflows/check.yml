@@ -1,0 +1,38 @@
+name: Controllo Store Vasco
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *' # Controlla ogni 15 minuti (fuori dagli orari di punta)
+  workflow_dispatch: # Permette di avviarlo anche manualmente con un clic
+
+concurrency:
+  group: store-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica repository
+        uses: actions/checkout@v4
+
+      - name: Configura Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installa dipendenze
+        run: pip install requests
+
+      - name: Esegui controllo
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python monitor.py
+
+      - name: Salva nuovo stato
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add stato.json
+          git diff --staged --quiet || (git commit -m "Aggiorna stato store" && git push)
