@@ -95,5 +95,5 @@ def main():
         json.dump(current, f, indent=2, ensure_ascii=False)
 
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     main()
