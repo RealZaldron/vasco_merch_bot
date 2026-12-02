@@ -4668,5 +4668,16 @@
         "price": "24.90"
       }
     }
+  },
+  "6249786572999": {
+    "title": "Giradischi \"Vasco Modena Park\" | Pro-Ject Essential III",
+    "handle": "vasco-rossi-giradischi-vasco-modena-park",
+    "variants": {
+      "38270111940807": {
+        "title": "Default Title",
+        "available": false,
+        "price": "199.90"
+      }
+    }
   }
 }
