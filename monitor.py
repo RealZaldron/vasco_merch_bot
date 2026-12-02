@@ -49,7 +49,7 @@ def fetch_products():
                 variants[vid] = {
                     "title": v.get("title", "Default"),
                     "available": bool(v.get("available", False)),
-                    "price": v.get("price", ""),
+                    "price": str(v.get("price", "")).strip(),
                 }
             current[pid] = {
                 "title": p["title"],
@@ -80,7 +80,7 @@ def main():
     for pid, prod in current.items():
         link = f"https://ilblascomerchandisingstore.com/products/{prod['handle']}"
 
-        # 1. Nuovo prodotto aggiunto
+        # 1. Nuovo prodotto aggiunto (ID non presente in stato.json)
         if pid not in previous:
             avail_vars = [
                 v["title"] for v in prod["variants"].values() if v["available"]
@@ -93,19 +93,30 @@ def main():
             alerts.append(f"🆕 NUOVO ARTICOLO:\n{prod['title']}\nStato: {stato}\n{link}")
             continue
 
-        # 2. Controllo restock sulle varianti (esaurito -> disponibile)
+        # 2. Prodotto già presente: notifica restock (non disponibile -> disponibile)
+        # e cambi di prezzo sulle varianti. Ignora cambi di titolo/immagine/descrizione
+        # e ignora il passaggio da disponibile a esaurito.
         prev_variants = previous[pid].get("variants", {})
         for vid, v in prod["variants"].items():
-            was_available = prev_variants.get(vid, {}).get("available", False)
-            if v["available"] and not was_available:
+            is_available = bool(v.get("available", False))
+            was_available = bool(prev_variants.get(vid, {}).get("available", False))
+
+            if is_available and not was_available:
                 alerts.append(
                     f"✅ TORNATO DISPONIBILE:\n{prod['title']} - {v['title']} (€{v['price']})\n{link}"
+                )
+
+            curr_price = str(v.get("price", "")).strip()
+            prev_price = str(prev_variants.get(vid, {}).get("price", "")).strip()
+            if prev_price and curr_price and curr_price != prev_price:
+                var_label = "" if v["title"] in ("Default", "Default Title") else f" - {v['title']}"
+                alerts.append(
+                    f"💶 CAMBIO PREZZO:\n{prod['title']}{var_label}\nDa €{prev_price} a €{curr_price}\n{link}"
                 )
 
     print(f"Nuovi avvisi generati: {len(alerts)}")
 
     if alerts:
-        # Invia messaggi in blocchi per non superare il limite di 4096 caratteri di Telegram
         chunk = ""
         for msg in alerts:
             if len(chunk) + len(msg) + 2 > 3800:
