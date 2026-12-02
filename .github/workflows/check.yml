@@ -8,7 +8,10 @@ on:
 concurrency:
   group: store-monitor
   cancel-in-progress: false
-
+  
+permissions:
+    contents: write
+    
 jobs:
   check:
     runs-on: ubuntu-latest
