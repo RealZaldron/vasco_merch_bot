@@ -1,4 +1,15 @@
 {
+  "11186129535315": {
+    "title": "Calendario 2027",
+    "handle": "vasco-rossi-calendario-2027",
+    "variants": {
+      "56146386518355": {
+        "title": "Default Title",
+        "available": true,
+        "price": "24.90"
+      }
+    }
+  },
   "11048704246099": {
     "title": "Super Fan Bundle ''6 T-shirt Vasco Live Collection''",
     "handle": "bundle-6-t-shirt-vasco-live-collection-super-fan-box-set",
@@ -4655,17 +4666,6 @@
         "title": "Default Title",
         "available": true,
         "price": "24.90"
-      }
-    }
-  },
-  "6249786572999": {
-    "title": "Giradischi \"Vasco Modena Park\" | Pro-Ject Essential III",
-    "handle": "vasco-rossi-giradischi-vasco-modena-park",
-    "variants": {
-      "38270111940807": {
-        "title": "Default Title",
-        "available": false,
-        "price": "199.90"
       }
     }
   }
