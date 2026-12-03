@@ -36,7 +36,7 @@
       },
       "55684279730515": {
         "title": "XXL",
-        "available": true,
+        "available": false,
         "price": "74.90"
       }
     }
@@ -3843,7 +3843,7 @@
     "variants": {
       "46526845485395": {
         "title": "Default Title",
-        "available": true,
+        "available": false,
         "price": "27.90"
       }
     }
