@@ -3469,7 +3469,7 @@
     "variants": {
       "47854972633427": {
         "title": "Default Title",
-        "available": true,
+        "available": false,
         "price": "14.90"
       }
     }
