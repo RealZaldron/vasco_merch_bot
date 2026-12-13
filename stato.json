@@ -369,7 +369,7 @@
       },
       "53859661250899": {
         "title": "L",
-        "available": true,
+        "available": false,
         "price": "34.90"
       }
     }
@@ -1200,7 +1200,7 @@
     "variants": {
       "51299232514387": {
         "title": "Default Title",
-        "available": true,
+        "available": false,
         "price": "14.90"
       }
     }
