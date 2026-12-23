@@ -1,4 +1,15 @@
 {
+  "15664722379091": {
+    "title": "C’è Chi Dice No 40^Rplay | Cofanetto Numerato",
+    "handle": "vasco-rossi-c-e-chi-dice-no-40-rplay-cofanetto-numerato",
+    "variants": {
+      "69231508980051": {
+        "title": "Default Title",
+        "available": true,
+        "price": "104.90"
+      }
+    }
+  },
   "11186129535315": {
     "title": "Calendario 2027",
     "handle": "vasco-rossi-calendario-2027",
@@ -146,7 +157,7 @@
     "variants": {
       "55089109565779": {
         "title": "Default Title",
-        "available": true,
+        "available": false,
         "price": "18.90"
       }
     }
